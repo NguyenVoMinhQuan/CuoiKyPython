@@ -1,0 +1,46 @@
+<!-- dashboard/templates/dashboard/products.html -->
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Manage Products{% endblock %}
+
+{% block content %}
+    <h1>Manage Products</h1>
+    <a href="{% url 'admin:products_product_add' %}">Add New Product (Admin)</a>
+    <p>Implement discount logic here if needed.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Discount (%)</th>
+                <th>Discounted Price</th>
+                <th>Price (VND)</th> {# Cột này cho price_vnd #}
+                <th>Discounted Price (VND)</th> {# Cột này cho discounted_price_vnd #}
+                <th>Stock</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category.name|default:"N/A" }}</td>
+                <td>{{ product.price|floatformat:2 }} $</td>
+                <td>{{ product.discount_percentage|floatformat:2 }} %</td>
+                <td>{{ product.discounted_price|floatformat:2 }} $</td>
+                {# Đảm bảo product.price_vnd đã được định nghĩa đúng trong model/serializer #}
+                <td>{{ product.price_vnd|floatformat:0 }} VND</td>
+                {# Đảm bảo product.discounted_price_vnd đã được định nghĩa đúng #}
+                <td>{{ product.discounted_price_vnd|floatformat:0 }} VND</td>
+                <td>{{ product.stock }}</td>
+                <td>
+                    <a href="{% url 'admin:products_product_change' product.id %}">Edit (Admin)</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

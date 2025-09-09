@@ -1,0 +1,36 @@
+<!-- dashboard/templates/dashboard/users.html -->
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Manage Users{% endblock %}
+
+{% block content %}
+    <h1>Manage Users</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Is Staff</th>
+                <th>Is Superuser</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.is_staff }}</td>
+                <td>{{ user.is_superuser }}</td>
+                <td>
+                    {# SỬA DÒNG NÀY: 'admin:auth_user_change' thành 'admin:users_user_change' #}
+                    <a href="{% url 'admin:users_user_change' user.id %}">Edit (Admin)</a>
+                    <!-- Bạn có thể thêm các nút xóa nếu muốn tự viết logic -->
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

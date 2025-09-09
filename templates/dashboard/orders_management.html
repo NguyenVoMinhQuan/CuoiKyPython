@@ -1,0 +1,46 @@
+<!-- dashboard/templates/dashboard/orders_management.html -->
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Manage Orders{% endblock %}
+
+{% block content %}
+    <h1>Manage Customer Orders</h1>
+
+    {# Bạn có thể thêm nút/form để tạo đơn hàng mới hoặc các action khác nếu muốn #}
+    {# Ví dụ: <a href="{% url 'admin:orders_order_add' %}">Add New Order (Admin)</a> #}
+
+    {% if orders %} {# Dòng mở if #}
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Status</th>
+                    <th>Total Amount</th>
+                    <th>Order Date</th>
+                    <th>Last Updated</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order.id }}</td>
+                    <td>{{ order.user.username|default:"N/A" }}</td>
+                    <td>{{ order.status }}</td>
+                    <td>{{ order.total_price|floatformat:2 }} $</td> {# Assuming total_price property on Order model #}
+                    <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+                    <td>{{ order.updated_at|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        {# Link đến trang chi tiết đơn hàng trong admin #}
+                        <a href="{% url 'admin:orders_order_change' order.id %}">View/Edit (Admin)</a>
+                        {# Bạn có thể thêm nút "Delete" tùy chỉnh nếu bạn viết view và logic cho nó #}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %} {# Thêm else để xử lý trường hợp không có đơn hàng #}
+        <p>No orders found.</p>
+    {% endif %} {# DÒNG NÀY RẤT QUAN TRỌNG: ĐÓNG THẺ IF #}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Dashboard Home{% endblock %}
+
+{% block content %}
+    <h1>Welcome to Your Custom Dashboard!</h1>
+    <p>Here's a quick overview:</p>
+    <ul>
+        <li>Total Users: {{ total_users }}</li>
+        <li>Total Products: {{ total_products }}</li>
+        <li>Total Orders: {{ total_orders }}</li>
+        {# <li>Total Revenue: ${{ total_revenue|floatformat:2 }}</li> #}
+    </ul>
+{% endblock %}

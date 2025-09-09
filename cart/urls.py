@@ -1,0 +1,11 @@
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from .views import CartViewSet, CartItemViewSet
+
+router = DefaultRouter()
+router.register(r'items', CartItemViewSet, basename='cart-item') # Để thêm/sửa/xóa từng sản phẩm trong giỏ hàng
+
+urlpatterns = [
+    path('', include(router.urls)),
+    path('my-cart/', CartViewSet.as_view({'get': 'my_cart'}), name='my-cart'),
+]

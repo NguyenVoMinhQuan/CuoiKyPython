@@ -1,0 +1,42 @@
+<!-- dashboard/templates/dashboard/cart_management.html -->
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Manage Carts{% endblock %}
+
+{% block content %}
+    <h1>Manage Shopping Carts</h1>
+    {% if carts %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>Total Items</th>
+                    <th>Total Price (USD)</th> {# Thêm cột này #}
+                    <th>Total Price (VND)</th> {# Thêm cột này #}
+                    <th>Created At</th>
+                    <th>Last Updated</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cart in carts %}
+                <tr>
+                    <td>{{ cart.id }}</td>
+                    <td>{{ cart.user.username|default:"N/A" }}</td>
+                    <td>{{ cart.items.count }}</td>
+                    <td>{{ cart.get_total_cart_price|floatformat:2 }} $</td>
+                    <td>{{ cart.get_total_cart_price_vnd|floatformat:0 }} VND</td> {# HIỂN THỊ TỔNG GIÁ VND #}
+                    <td>{{ cart.created_at|date:"Y-m-d H:i" }}</td>
+                    <td>{{ cart.updated_at|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        <a href="{% url 'admin:cart_cart_change' cart.id %}">View/Edit (Admin)</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No carts found.</p>
+    {% endif %}
+{% endblock %}
